@@ -1,6 +1,6 @@
 # Passerelle Prevarisc - Plat'AU
 
-Cette application en ligne de commande automatise les échanges entre Prevarisc et Plat'AU via les API PISTE. Son numéro de version majeure suit celui de Plat'AU.
+Cette application en ligne de commande automatise les échanges entre Prevarisc et Plat'AU via les API PISTE. Ses branches de release suivent les versions de Prevarisc, pas celles de Plat'AU.
 
 La passerelle est un dépôt Git indépendant, généralement cloné dans `prevarisc-infra/`. Son rapatriement dans l'application Prevarisc est envisagé : privilégier les changements ciblés et éviter les refontes propres à ce dépôt.
 
