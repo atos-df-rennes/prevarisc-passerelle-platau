@@ -17,18 +17,11 @@ Cette connexion est matérialisée par une passerelle permettant d'automatiser l
 * Envoi de notifications à Plat'AU de la bonne prise en compte de la consultation ;
 * Communication des avis de la commission de sécurité automatiquement vers Plat'AU ;
 
-### Compatibilité avec les versions Plat'AU
+### Versions et compatibilité
 
-Nous avons aligné les numéros de versions majeures de la passerelle avec celles de Plat'AU.
+Les branches de release de la passerelle suivent les versions de Prevarisc : par exemple, `release/3.0` correspond à Prevarisc 3.0. Leur numéro ne correspond pas à la version de Plat'AU.
 
-Par exemple :
-- sdis62/prevarisc-passerelle-platau v8.x et Plat'AU v8.x sont compatibles
-- sdis62/prevarisc-passerelle-platau v9.x et Plat'AU v9.x sont compatibles
-- sdis62/prevarisc-passerelle-platau v10.x et Plat'AU v10.x sont compatibles
-
-Ainsi de suite ...
-
-> Ps : Les numéros de versions mineures et patches représentés par des x n'ont pas besoin d'être identiques, seule la version majeure compte.
+Sur cette branche, la passerelle utilise par défaut l'API Plat'AU v13. L'URL peut être modifiée avec l'option `PLATAU_URL`.
 
 ## Documentation
 
@@ -36,19 +29,17 @@ Ainsi de suite ...
 La méthode recommandée pour installer la passerelle est d'utiliser Git et [Composer](https://getcomposer.org/).
 
 ```
-$ git clone https://github.com/SDIS62/prevarisc-passerelle-platau
-$ composer install -n --no-dev --no-suggest --no-progress --no-scripts
+$ git clone https://github.com/atos-df-rennes/prevarisc-passerelle-platau.git
+$ cd prevarisc-passerelle-platau
+$ composer install -n --no-dev --no-progress --no-scripts
 ```
 
-Il est nécessaire d'appliquer deux patchs mineurs sur l'applicatif Prevarisc avant d'utiliser la passerelle :
-
-- Le commit de mise à jour Prevarisc : https://github.com/SDIS62/prevarisc/commit/b9626ba37b591d251233d071490fcff0f44420ff
-- La mise à jour concernant l'export des rapports : https://github.com/SDIS62/prevarisc/pull/698
+Utilisez la branche de release correspondant à votre version de Prevarisc. La commande `healthcheck` vérifie notamment la compatibilité du schéma de la base de données.
 
 ### Configuration
 Afin d'utiliser la passerelle vous aurez besoin d'identifants [PISTE](https://piste.gouv.fr/) ainsi qu'un identifant Acteur Plat'AU. Naturellement, pour que la passerelle puisse se connecter à Prevarisc, elle aura besoin de s'authentifier sur la base de données.
-Voici un exemple d'un fichier JSON de configuration :
-```jsonc
+Voici un exemple de fichier JSON de configuration :
+```json
 {
     "platau.options": {
         "PISTE_CLIENT_ID": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
@@ -66,15 +57,16 @@ Voici un exemple d'un fichier JSON de configuration :
         "PREVARISC_DB_PLATAU_USER_ID": 0,
         "PREVARISC_PIECES_JOINTES_PATH": "xxxxxxxxxx"
     },
-    // Les options syncplicity sont optionnelles et servent à téléverser une pièce dans Plat'AU
-    // Note : Si l'API Syncplicity est activée sur la même application qui contient les API Plat'AU,
-    // alors les client_id et client_secret seront identiques à vos paramètres dans platau.options
     "syncplicity.options": {
         "PISTE_CLIENT_ID": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-        "PISTE_CLIENT_SECRET": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-    },
+        "PISTE_CLIENT_SECRET": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+    }
 }
 ```
+
+Les options `syncplicity.options` sont facultatives et permettent de téléverser des pièces dans Plat'AU. Si les API Syncplicity et Plat'AU sont activées sur la même application PISTE, leurs identifiants sont identiques.
+
+Le fichier contient des secrets : ne le versionnez pas. Le chemin passé à `--config` peut être absolu ou relatif au répertoire courant. Par défaut, la passerelle utilise les URL de production PISTE et Plat'AU ; configurez explicitement les URL adaptées pour un autre environnement.
 
 Pour s'assurer que la configuration est bonne, vous pouvez demander un healthcheck comme ceci :
 ```
@@ -99,7 +91,7 @@ $ php bin/platau --config=CHEMIN_RELATIF_VERS_LE_FICHIER_DE_CONFIGURATION.json i
 ```
 </strike>
 
->La commande `import` sera supprimée dans la prochaine version. Pour importer les consultations, voir la commande [`lecture-notifications`](#lecture-des-notifications).
+>La commande `import` est obsolète. Pour importer les consultations, privilégier la commande [`lecture-notifications`](#lecture-des-notifications).
 
 Cela va créer des dossiers d'étude dans Prevarisc correspondant aux demandes de consultation des services consultants.
 Ces dossiers sont pré-remplis avec certaines méta-données présentes dans les consultations.
@@ -115,7 +107,7 @@ $ php bin/platau --config=CHEMIN_RELATIF_VERS_LE_FICHIER_DE_CONFIGURATION.json [
 ```
 </strike>
 
->La commande `import-pieces` sera supprimée dans la prochaine version. Pour télécharger les pièces, voir la commande [`lecture-notifications`](#lecture-des-notifications).
+>La commande `import-pieces` est obsolète. Pour télécharger les pièces, privilégier la commande [`lecture-notifications`](#lecture-des-notifications).
 
 #### Prises en compte métier
 
@@ -161,8 +153,8 @@ $ php bin/platau --config=CHEMIN_RELATIF_VERS_LE_FICHIER_DE_CONFIGURATION.json d
 Des notifications sont mises à disposition par Plat'AU pour informer de l'état de certains éléments. Les éléments traités par la passerelle sont les suivants :
 | Élément | Action déclenchée |
 | --- | --- |
-| Occurrence d'une consultation | Import de la consultation concernée et téléchargement de toutes les pièces initiales associées |
-| Occurrence d'un dépôt de pièce complémentaire/modificative/initiale | Téléchargement de la pièce concernée et ajout sur toutes les consultations du dossier associé |
+| Occurrence d'une consultation | Import de la consultation non encore présente dans Prevarisc et téléchargement des pièces associées |
+| Occurrence d'un dépôt de pièce complémentaire/modificative/initiale | Téléchargement de la pièce concernée et ajout aux consultations du dossier déjà présentes dans Prevarisc |
 | Notification de succès/d'échec de versement d'un document | Mise à jour du statut d'envoi de la pièce sur Prevarisc |
 
 Pour lire les notifications non consommées concernant votre service, vous pouvez utiliser la commande :
