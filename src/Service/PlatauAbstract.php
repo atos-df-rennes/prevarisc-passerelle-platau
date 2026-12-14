@@ -180,7 +180,7 @@ abstract class PlatauAbstract
                 \assert(\is_array($derniere_page));
                 \assert(\array_key_exists('nombrePages', $derniere_page) && \array_key_exists('resultats', $derniere_page) && \is_array($derniere_page['resultats']), "La pagination renvoyée par Plat'AU est incorrecte");
                 $total = $total_sans_la_derniere_page + \count($derniere_page['resultats']);
-                \assert($total >= 0, 'La pagination renvoyée par Plat\'AU est incorrecte : le total est négatif');
+                \assert($total >= 0, "La pagination renvoyée par Plat'AU est incorrecte : le total est négatif");
 
                 return $total;
             },

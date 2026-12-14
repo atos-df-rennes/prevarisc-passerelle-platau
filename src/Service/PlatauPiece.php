@@ -13,7 +13,7 @@ final class PlatauPiece extends PlatauAbstract
     public function uploadDocument(string $filename, string $file_contents, int $type_document) : array
     {
         $syncplicity = $this->getSyncplicity();
-        if (null === $syncplicity) {
+        if (!$syncplicity instanceof \App\Service\SyncplicityClient) {
             throw new \Exception('Le client Syncplicity doit être activé pour poursuivre cette action.');
         }
 

@@ -15,7 +15,7 @@ final class DateReponse
             $date_limite_reponse_interval = $calcul_date_limite_reponse->intervalle($delaiDeReponse, $type_date_limite_reponse);
             $date_depart                  = \DateTimeImmutable::createFromFormat('Y-m-d', $dateEmission);
 
-            if (null !== $date_limite_reponse_interval && false !== $date_depart) {
+            if ($date_limite_reponse_interval instanceof \DateInterval && false !== $date_depart) {
                 $this->date = $calcul_date_limite_reponse->dateLimiteReponse($date_depart, $date_limite_reponse_interval);
             }
         }

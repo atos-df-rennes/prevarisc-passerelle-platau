@@ -53,7 +53,7 @@ final class ExportAvis extends AbstractExportCommand
             /** @var Information[] $consultations_en_attente_davis */
             $consultations_en_attente_davis = [$this->consultation_service->getConsultation($input->getOption('consultation-id'))];
         } else {
-            $output->writeln('Recherche de toutes les consultations en attente d\'avis ou traitées (à renvoyer) ...');
+            $output->writeln("Recherche de toutes les consultations en attente d'avis ou traitées (à renvoyer) ...");
 
             $consultations_a_renvoyer = $this->prevarisc_service->recupererDossiersARenvoyer();
             $consultations_a_renvoyer = array_map(
@@ -173,7 +173,7 @@ final class ExportAvis extends AbstractExportCommand
                     $this->prevarisc_service->setMetadonneesEnvoi($consultation_id, 'AVIS', 'in_error')
                       ->executeStatement();
 
-                    $output->writeln('Problème lors du versement de l\'avis : '.$e->getMessage());
+                    $output->writeln("Problème lors du versement de l'avis : ".$e->getMessage());
                 }
             }
         }
