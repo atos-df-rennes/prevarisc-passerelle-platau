@@ -30,7 +30,7 @@ abstract class AbstractExportCommand extends Command
         $pieces           = [];
         $pieces_to_export = [];
 
-        if (null === $this->piece_service->getSyncplicity()) {
+        if (!$this->piece_service->getSyncplicity() instanceof \App\Service\SyncplicityClient) {
             return ['pieces' => $pieces, 'pieces_to_export' => $pieces_to_export];
         }
 

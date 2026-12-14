@@ -159,7 +159,7 @@ final class PlatauConsultation extends PlatauAbstract
 
         // Définition de la DLR à envoyer
         // Correspond à la date d'instruction donnée dans la consultation si aucune date limite est donnée
-        if (null === $date_limite_reponse_interval) {
+        if (!$date_limite_reponse_interval instanceof \DateInterval) {
             $type_date_limite_reponse = $consultation->getNomTypeDelai()->getLibNom();
 
             $date_limite_reponse_interval = $calcul_date_limite_reponse->intervalle(
@@ -167,7 +167,7 @@ final class PlatauConsultation extends PlatauAbstract
                 $type_date_limite_reponse
             );
 
-            if (null === $date_limite_reponse_interval) {
+            if (!$date_limite_reponse_interval instanceof \DateInterval) {
                 throw new \Exception('Type de la date de réponse attendue inconnu : '.($type_date_limite_reponse ?? 'vide'));
             }
         }
@@ -184,7 +184,7 @@ final class PlatauConsultation extends PlatauAbstract
             'documents' => $documents,
         ];
 
-        if (null !== $auteur) {
+        if ($auteur instanceof Auteur) {
             $pec_metier_options += [
                 'prenomAuteur' => $auteur->prenom(),
                 'nomAuteur' => $auteur->nom(),
@@ -241,7 +241,7 @@ final class PlatauConsultation extends PlatauAbstract
             'documents' => $documents,
         ];
 
-        if (null !== $auteur) {
+        if ($auteur instanceof Auteur) {
             $avis_options += [
                 'prenomAuteur' => $auteur->prenom(),
                 'nomAuteur' => $auteur->nom(),

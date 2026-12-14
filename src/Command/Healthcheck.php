@@ -63,7 +63,7 @@ final class Healthcheck extends Command
 
         $output->writeln('Validation DB Prevarisc : OK');
 
-        $output->writeln('RAS. Tout est disponible et prêt à l\'emploi !');
+        $output->writeln("RAS. Tout est disponible et prêt à l'emploi !");
 
         return Command::SUCCESS;
     }

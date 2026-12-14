@@ -283,7 +283,7 @@ final class LectureNotifications extends Command
     // Affiche un message d'information pour les notifications que la passerelle traite.
     private function messageTraitementNotification(string $objet_metier, string $type_evenement, string $identifiant_element_concerne) : string
     {
-        return vsprintf('Traitement de la notification %s - %s pour l\'élément d\'identifiant %s', [
+        return vsprintf("Traitement de la notification %s - %s pour l'élément d'identifiant %s", [
             $objet_metier,
             $type_evenement,
             $identifiant_element_concerne,
