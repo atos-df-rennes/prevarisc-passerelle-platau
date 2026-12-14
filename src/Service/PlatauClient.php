@@ -36,7 +36,7 @@ final class PlatauClient extends PlatauAbstract
         $service = new $class_name($this->getConfig());
 
         $synclicity = $this->getSyncplicity();
-        if ($synclicity instanceof \App\Service\SyncplicityClient) {
+        if ($synclicity instanceof SyncplicityClient) {
             $service->enableSyncplicity($synclicity);
         }
 

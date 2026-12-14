@@ -184,7 +184,7 @@ final class PlatauConsultation extends PlatauAbstract
             'documents' => $documents,
         ];
 
-        if ($auteur instanceof \App\ValueObjects\Auteur) {
+        if ($auteur instanceof Auteur) {
             $pec_metier_options += [
                 'prenomAuteur' => $auteur->prenom(),
                 'nomAuteur' => $auteur->nom(),
@@ -241,7 +241,7 @@ final class PlatauConsultation extends PlatauAbstract
             'documents' => $documents,
         ];
 
-        if ($auteur instanceof \App\ValueObjects\Auteur) {
+        if ($auteur instanceof Auteur) {
             $avis_options += [
                 'prenomAuteur' => $auteur->prenom(),
                 'nomAuteur' => $auteur->nom(),
